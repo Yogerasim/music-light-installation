@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Light Installation</title>
+  <meta name="description" content="Инсталляция из 8 светильников, реагирующих на музыку в реальном времени." />
+  <style>
+    :root {
+      --bg: #08080b;
+      --text: #f4f1ea;
+      --muted: #aaa39a;
+      --accent: #ffb347;
+      --card: rgba(255,255,255,0.06);
+      --line: rgba(255,255,255,0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 179, 71, 0.20), transparent 32%),
+        radial-gradient(circle at 80% 10%, rgba(255, 90, 120, 0.16), transparent 28%),
+        linear-gradient(180deg, #08080b 0%, #111017 55%, #08080b 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 48px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lights {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 14px;
+      width: min(760px, 90vw);
+      margin: 0 auto 44px;
+    }
+
+    .light {
+      height: 120px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #fff7d6 0%, #ffb347 32%, rgba(255,179,71,0.15) 70%, transparent 100%);
+      filter: blur(0.2px);
+      box-shadow: 0 0 34px rgba(255, 179, 71, 0.65);
+      animation: pulse 1.8s infinite ease-in-out;
+      opacity: 0.35;
+    }
+
+    .light:nth-child(2) { animation-delay: .12s; }
+    .light:nth-child(3) { animation-delay: .28s; }
+    .light:nth-child(4) { animation-delay: .42s; }
+    .light:nth-child(5) { animation-delay: .18s; }
+    .light:nth-child(6) { animation-delay: .34s; }
+    .light:nth-child(7) { animation-delay: .52s; }
+    .light:nth-child(8) { animation-delay: .68s; }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.22;
+        transform: scaleY(0.72);
+        box-shadow: 0 0 18px rgba(255, 179, 71, 0.35);
+      }
+      45% {
+        opacity: 1;
+        transform: scaleY(1);
+        box-shadow: 0 0 64px rgba(255, 179, 71, 0.9);
+      }
+    }
+
+    .hero {
+      max-width: 920px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(14px);
+      background: rgba(255,255,255,0.04);
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 92px);
+      line-height: 0.96;
+      margin: 0 0 24px;
+      letter-spacing: -0.06em;
+    }
+
+    .lead {
+      font-size: clamp(18px, 2.3vw, 26px);
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 72px 0 96px;
+    }
+
+    section {
+      margin-bottom: 28px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3vw, 40px);
+      letter-spacing: -0.04em;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .item {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(0,0,0,0.22);
+      border: 1px solid var(--line);
+    }
+
+    .item strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 760px) {
+      .lights {
+        gap: 8px;
+      }
+
+      .light {
+        height: 82px;
+      }
+
+      section {
+        padding: 24px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="lights" aria-hidden="true">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+      </div>
+
+      <div class="tag">8 светильников · звук · электричество · инсталляция</div>
+      <h1>Music Light Installation</h1>
+      <p class="lead">
+        Световая инсталляция из восьми независимых светильников, которые реагируют на музыку
+        и превращают звук в ритмическую архитектуру света.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>О проекте</h2>
+      <p>
+        Инсталляция работает как автономная световая система: восемь светильников подключены к управляющей коробке,
+        которая анализирует музыкальный сигнал и включает световые каналы в ритме композиции. Объект можно использовать
+        в выставочном пространстве, на сцене, в клубной среде, на перформансе или как часть медиа-арт экспозиции.
+      </p>
+    </section>
+
+    <section>
+      <h2>Идея</h2>
+      <p>
+        Проект исследует связь между звуком, телом и электричеством. Музыка перестаёт быть только слышимой:
+        она становится видимой, физической и пространственной. Светильники работают как визуальные импульсы,
+        которые собирают атмосферу вокруг зрителя и делают ритм частью пространства.
+      </p>
+    </section>
+
+    <section>
+      <h2>Как это работает</h2>
+      <div class="grid">
+        <div class="item">
+          <strong>1. Музыка</strong>
+          <p>На вход системы поступает музыкальный или ритмический сигнал.</p>
+        </div>
+        <div class="item">
+          <strong>2. Контроллер</strong>
+          <p>Управляющая коробка распределяет импульсы между восемью световыми каналами.</p>
+        </div>
+        <div class="item">
+          <strong>3. Свет</strong>
+          <p>Светильники включаются и выключаются в динамике музыки, создавая живую световую партитуру.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Техническое описание</h2>
+      <p>
+        Система состоит из управляющего блока и восьми подключенных светильников. Каждый светильник управляется
+        отдельным каналом, что позволяет создавать простые ритмические паттерны, вспышки, акценты и последовательности.
+        Конструкция может быть адаптирована под разные типы ламп, сценические задачи и формат площадки.
+      </p>
+    </section>
+
+    <section>
+      <h2>Назначение</h2>
+      <p>
+        Инсталляция подходит для музыкальных событий, выставок, иммерсивных пространств, театральных постановок,
+        клубных сетов, витрин и site-specific проектов. Она может работать как самостоятельный объект или как часть
+        более сложной системы света, звука и медиа.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 · Music Light Installation · Powered by sound
+  </footer>
+</body>
+</html>
